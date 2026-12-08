@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>INDRAPROJECTS – Intern Task Management System</title>
+<meta name="claude:search" content="Intern task management portal for INDRAPROJECTS, an IT company. Interns log in, view tasks from their Team Lead, update status, submit work, read notifications and feedback, and edit their profile. Dark navy and teal glassmorphism dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050d24;--bg2:#0a1a3d;--teal:#22e5d0;--em:#10b981;--gold:#f5c451;--tx:#eaf2ff;--mu:#8fa6c8;--card:rgba(255,255,255,.06);--bd:rgba(80,230,210,.22);--red:#ff6b81;--blue:#5aa8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Sora,system-ui,sans-serif;color:var(--tx);background:radial-gradient(1200px 600px at 80% -10%,#0d3a7a55,transparent),radial-gradient(800px 500px at -10% 100%,#10b98122,transparent),var(--bg);background-attachment:fixed;min-height:100vh;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.hide{display:none!important}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 0 24px #22e5d00f}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;transition:.2s}
+.btn:hover{border-color:var(--teal);box-shadow:0 0 16px #22e5d055;transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,var(--em),var(--teal));color:#04231e;border:0}
+.btn.gold{background:var(--gold);color:#2b1d00;border:0}
+input,select,textarea{width:100%;background:#0a1a3d99;border:1px solid var(--bd);color:var(--tx);padding:11px 13px;border-radius:10px;font:inherit;font-size:14px;outline:0}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{border-color:var(--teal);box-shadow:0 0 0 3px #22e5d033}
+label{font-size:13px;color:var(--mu);display:block;margin:14px 0 6px}
+.err{color:var(--red);font-size:12px;margin-top:4px;min-height:14px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{width:100%;max-width:430px;padding:34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--em),var(--teal));display:grid;place-items:center;color:#04231e;font-style:normal;box-shadow:0 0 18px #22e5d088}
+.logo b{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:14px;color:var(--mu)}
+.row input{width:auto;margin-right:6px}
+.hint{font-size:12px;color:var(--mu);margin-top:16px;padding:10px;border-radius:10px;border:1px dashed var(--bd)}
+/* shell */
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:18px;padding:12px 24px;background:#050d24cc;backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+#top nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+#top nav a{padding:8px 13px;border-radius:9px;font-size:14px;color:var(--mu);position:relative;transition:.2s}
+#top nav a:hover,#top nav a.on{color:var(--teal);background:#22e5d014}
+.dot{background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:1px 6px;margin-left:5px}
+#burger{display:none;font-size:20px;padding:6px 12px}
+#wrap{display:flex}
+#side{width:230px;padding:20px 14px;position:sticky;top:60px;height:calc(100vh - 60px);flex:none;border-right:1px solid var(--bd)}
+#side a{display:flex;gap:10px;padding:11px 14px;border-radius:11px;color:var(--mu);font-size:14px;margin-bottom:4px;transition:.2s}
+#side a:hover,#side a.on{background:linear-gradient(90deg,#10b98133,transparent);color:var(--tx);box-shadow:inset 3px 0 var(--teal)}
+#side .me{margin-top:22px;padding:14px;font-size:12px;color:var(--mu)}
+main{flex:1;padding:28px;max-width:1150px;min-width:0}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}
+.sub{color:var(--mu);margin:0 0 24px;font-size:14px}
+.gold{color:var(--gold)}.teal{color:var(--teal)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat{padding:20px;transition:.25s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 0 30px #22e5d044}
+.stat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#10b98126;box-shadow:0 0 18px #10b98166}
+.stat strong{display:block;font-size:34px;margin-top:12px;transition:.3s}
+.stat span{color:var(--mu);font-size:13px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{padding:22px}
+.bar{height:10px;border-radius:9px;background:#ffffff14;overflow:hidden;margin:8px 0 4px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--em),var(--teal));box-shadow:0 0 12px var(--teal);transition:width .6s}
+.li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff10;font-size:14px;cursor:pointer}
+.li:last-child{border:0}.li small{color:var(--mu);display:block}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.High{background:#ff6b8122;color:var(--red)}.Medium{background:#f5c45122;color:var(--gold)}.Low{background:#22e5d01f;color:var(--teal)}
+.Pending{background:#8fa6c833;color:#c5d5ee}.In-Progress{background:#5aa8ff2b;color:var(--blue)}.Completed{background:#10b98133;color:#4ee0a8}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tools input{flex:2;min-width:180px}.tools select{flex:1;min-width:130px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.task{padding:20px;cursor:pointer;transition:.25s}
+.task:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 0 28px #22e5d044}
+.task h3{margin:8px 0 6px;font-size:16px}.task p{color:var(--mu);font-size:13px;margin:0 0 12px}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.kv div{padding:12px;border-radius:12px;background:#ffffff0a;font-size:13px}.kv small{display:block;color:var(--mu);margin-bottom:2px}
+.instr{border-left:3px solid var(--gold);padding:10px 16px;background:#f5c4510d;border-radius:0 12px 12px 0;font-size:14px}
+.av{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--em),#0a3d7a);display:grid;place-items:center;font-size:38px;font-weight:800;border:3px solid var(--teal);box-shadow:0 0 28px #22e5d077;background-size:cover;background-position:center}
+.prof{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.notif{display:flex;gap:14px;padding:14px;border-radius:12px;margin-bottom:10px;align-items:flex-start;border:1px solid transparent;cursor:pointer}
+.notif.un{background:#22e5d010;border-color:var(--bd)}.notif .ic{font-size:20px}.notif small{color:var(--mu)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs .btn.on{border-color:var(--teal);color:var(--teal)}
+.hero{padding:44px 36px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;max-width:640px}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#22e5d055,transparent 65%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero .btn{margin:6px 8px 0 0;position:relative;z-index:1}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,120px);background:var(--em);color:#04231e;padding:12px 22px;border-radius:12px;font-weight:600;z-index:90;transition:.3s;box-shadow:0 0 24px #10b98188}
+#toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--mu);padding:30px}
+@media(max-width:900px){#top nav{display:none}#burger{display:block;margin-left:auto}#side{position:fixed;left:0;top:0;bottom:0;height:auto;z-index:70;width:250px;background:#050d24f5;transform:translateX(-100%);transition:.3s;padding-top:calc(70px + env(safe-area-inset-top,0px))}#side.open{transform:none}.two{grid-template-columns:1fr}main{padding:18px 14px}#top{padding:12px 14px}}
+</style>
+</head>
+<body>
+
+<section id="login">
+ <form class="glass lbox" id="lf" novalidate>
+  <div class="logo"><i>◆</i><span>INDRA<b>PROJECTS</b></span></div>
+  <h1 style="margin-top:22px;font-size:24px">Intern sign in</h1>
+  <p class="sub" style="margin-bottom:0">Access your tasks, deadlines and feedback.</p>
+  <label for="em">Intern email ID</label><input id="em" type="email" autocomplete="username" placeholder="name@indraprojects.com">
+  <div class="err" id="e1"></div>
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="Your password">
+  <div class="err" id="e2"></div>
+  <div class="row"><label style="margin:0;display:flex;align-items:center"><input type="checkbox" id="rm">Remember me</label><a href="#" id="fp" class="teal">Forgot password?</a></div>
+  <button class="btn pri" style="width:100%;margin-top:20px;padding:13px">Log in</button>
+  <div class="err" id="e3" style="text-align:center;margin-top:10px"></div>
+  <div class="hint">Demo intern: <b class="gold">intern@indraprojects.com</b> / <b class="gold">Intern@123</b></div>
+ </form>
+</section>
+
+<div id="app" class="hide">
+ <header id="top">
+  <a class="logo" href="#home"><i>◆</i><span>INDRA<b>PROJECTS</b></span></a>
+  <nav id="tn"></nav>
+  <button class="btn" id="burger" aria-label="Menu">☰</button>
+ </header>
+ <div id="wrap">
+  <aside id="side"></aside>
+  <main id="main"></main>
+ </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const USER={email:"intern@indraprojects.com",pw:"Intern@123"};
+const S={
+ profile:{name:"Intern",id:"IP-INT-2026-014",email:USER.email,dept:"IT Department",role:"Web Development Intern",joined:"2026-09-01",phone:"+91 98765 43210",photo:""},
+ tasks:[
+ {id:"T-101",title:"Build responsive landing page",desc:"Create the product landing page from the approved Figma design using HTML, CSS and JavaScript.",by:"Priya Nair (TL)",assigned:"2026-11-28",due:"2026-12-10",pr:"High",st:"In Progress",ins:"Use a mobile-first approach. Keep Lighthouse performance above 90 and test on Chrome and Safari.",sub:false},
+ {id:"T-102",title:"Fix navbar dropdown bug",desc:"The dropdown menu closes unexpectedly on tablet widths.",by:"Priya Nair (TL)",assigned:"2026-12-01",due:"2026-12-09",pr:"High",st:"Pending",ins:"Reproduce the bug first and add a short note describing the root cause.",sub:false},
+ {id:"T-103",title:"Write API documentation",desc:"Document the five REST endpoints of the inventory module with request and response samples.",by:"Priya Nair (TL)",assigned:"2026-12-02",due:"2026-12-15",pr:"Medium",st:"Pending",ins:"Use the Markdown template in the shared docs folder.",sub:false},
+ {id:"T-104",title:"Database schema review",desc:"Review the customer table schema and suggest indexes for slow queries.",by:"Rahul Verma (TL)",assigned:"2026-12-03",due:"2026-12-18",pr:"Low",st:"Pending",ins:"List each suggested index with the query it speeds up.",sub:false},
+ {id:"T-105",title:"Create login form validation",desc:"Add client-side validation for email, password strength and empty fields.",by:"Priya Nair (TL)",assigned:"2026-11-20",due:"2026-11-27",pr:"Medium",st:"Completed",ins:"Show errors inline under each field.",sub:true,notes:"Added regex checks and inline messages. Tested with 12 cases.",fb:"Clean code and good edge-case handling. Next time add unit tests."},
+ {id:"T-106",title:"Set up Git workflow",desc:"Configure branches and a pull-request template for the team repository.",by:"Rahul Verma (TL)",assigned:"2026-11-15",due:"2026-11-22",pr:"Low",st:"Completed",ins:"Follow the feature-branch convention.",sub:true,notes:"Created main, develop and feature branches plus a PR checklist.",fb:"Well done. Please document the branch naming rules."},
+ {id:"T-107",title:"Dashboard chart component",desc:"Build a reusable bar chart component for the reports dashboard.",by:"Priya Nair (TL)",assigned:"2026-11-30",due:"2026-12-12",pr:"Medium",st:"In Progress",ins:"No external chart libraries. Use SVG.",sub:false},
+ {id:"T-108",title:"Optimize image loading",desc:"Add lazy loading and WebP fallbacks to the gallery page.",by:"Rahul Verma (TL)",assigned:"2026-11-10",due:"2026-11-18",pr:"Low",st:"Completed",ins:"Measure load time before and after.",sub:true,notes:"Load time dropped from 3.4s to 1.6s.",fb:"Great measurable result."}],
+ notifs:[
+ {t:"task",m:"New task assigned: Database schema review",d:"Today, 9:10 AM",un:1},
+ {t:"due",m:"Deadline reminder: Fix navbar dropdown bug is due tomorrow",d:"Today, 8:00 AM",un:1},
+ {t:"fb",m:"Feedback from Priya Nair on Create login form validation",d:"Yesterday",un:1},
+ {t:"up",m:"Status updated: Build responsive landing page is In Progress",d:"Yesterday",un:0},
+ {t:"sub",m:"Submission confirmed: Optimize image loading",d:"2 weeks ago",un:0}]
+};
+const ICON={task:"📌",due:"⏰",fb:"💬",up:"🔄",sub:"✅"};
+const fd=d=>new Date(d+"T00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=s=>s.replace(" ","-");
+const cnt=s=>S.tasks.filter(t=>t.st===s).length;
+const unread=()=>S.notifs.filter(n=>n.un).length;
+let filt={q:"",st:"",pr:""},hTab="Completed",toastT;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function addN(t,m){S.notifs.unshift({t,m,d:"Just now",un:1})}
+
+/* login */
+try{const r=localStorage.getItem("ip-remember");if(r)$("#em").value=r,$("#rm").checked=true}catch(e){}
+$("#lf").onsubmit=e=>{e.preventDefault();
+ const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;let ok=1;
+ $("#e1").textContent=$("#e2").textContent=$("#e3").textContent="";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("#e1").textContent="Enter a valid email address, like name@indraprojects.com.";ok=0}
+ if(pw.length<6){$("#e2").textContent="Password must have at least 6 characters.";ok=0}
+ if(!ok)return;
+ if(em!==USER.email||pw!==USER.pw){$("#e3").textContent="Email or password is incorrect. Only authorized interns can sign in.";return}
+ try{$("#rm").checked?localStorage.setItem("ip-remember",em):localStorage.removeItem("ip-remember")}catch(e){}
+ $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#pw").value="";
+ location.hash="dashboard";route();toast("Welcome back, "+S.profile.name.split(" ")[0]+"!")};
+$("#fp").onclick=e=>{e.preventDefault();const em=$("#em").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("#e1").textContent="Enter your email above first, then select Forgot password.";return}
+ $("#e1").textContent="";$("#e3").style.color="var(--teal)";$("#e3").textContent="If this email is registered, a reset link has been sent."};
+function logout(){$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#e3").style.color="";$("#e3").textContent="";location.hash="";window.scrollTo(0,0)}
+
+/* nav */
+const NAV=[["home","Home","🏠"],["dashboard","Dashboard","📊"],["tasks","My Tasks","📋"],["history","Task History","🕘"],["profile","My Profile","👤"],["notifications","Notifications","🔔"]];
+function chrome(cur){
+ const nb=unread()?`<span class="dot">${unread()}</span>`:"";
+ const top=NAV.filter(n=>n[0]!=="history").map(n=>`<a href="#${n[0]}" class="${cur===n[0]?"on":""}">${n[1]}${n[0]==="notifications"?nb:""}</a>`).join("")+`<a href="#" data-lo>Logout</a>`;
+ $("#tn").innerHTML=top;
+ $("#side").innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${cur===n[0]?"on":""}"><span>${n[2]}</span>${n[1]}${n[0]==="notifications"?nb:""}</a>`).join("")+`<a href="#" data-lo><span>🚪</span>Logout</a><div class="glass me"><b style="color:var(--tx)">${esc(S.profile.name)}</b><br>${S.profile.id}<br>${S.profile.dept}</div>`;
+ document.querySelectorAll("[data-lo]").forEach(a=>a.onclick=e=>{e.preventDefault();logout()});
+ $("#side").classList.remove("open")}
+$("#burger").onclick=()=>$("#side").classList.toggle("open");
+
+/* views */
+const taskCard=t=>`<div class="glass task" data-t="${t.id}"><div class="meta"><span>${t.id}</span><span class="chips"><span class="tag ${t.pr}">${t.pr}</span><span class="tag ${cls(t.st)}">${t.st}</span></span></div><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="meta"><span>By ${esc(t.by)}</span><span>Due ${fd(t.due)}</span></div></div>`;
+const bind=()=>document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>location.hash="task-"+e.dataset.t);
+const V={
+home(){const up=S.tasks.filter(t=>t.st!=="Completed").sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3);
+ return `<div class="glass hero"><h1>Build your skills. <span class="gold">Deliver real projects.</span></h1><p class="sub" style="max-width:520px">Your INDRAPROJECTS workspace for tasks from your Team Lead, deadlines, submissions and feedback.</p><a class="btn pri" href="#dashboard">Open dashboard</a><a class="btn" href="#tasks">View my tasks</a></div>
+ <div class="two"><div class="glass card"><h2>Due soon</h2>${up.map(t=>`<div class="li" data-t="${t.id}"><div>${esc(t.title)}<small>Due ${fd(t.due)}</small></div><span class="tag ${t.pr}">${t.pr}</span></div>`).join("")||'<div class="empty">All caught up.</div>'}</div>
+ <div class="glass card"><h2>Quick links</h2><div class="li"><a href="#history">🕘 Task history and feedback</a></div><div class="li"><a href="#notifications">🔔 ${unread()} unread notifications</a></div><div class="li"><a href="#profile">👤 Edit my profile</a></div></div></div>`},
+dashboard(){const n=S.tasks.length,c=cnt("Completed"),pct=Math.round(c/n*100);
+ const st=[["Total Tasks",n,"📋"],["Pending Tasks",cnt("Pending"),"⏳"],["In Progress",cnt("In Progress"),"⚙️"],["Completed",c,"✅"]];
+ const rec=S.tasks.filter(t=>t.st!=="Completed").sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+ return `<h1>Welcome Back, Intern!</h1><p class="sub">${esc(S.profile.name)} · ${S.profile.role} · Project: Intern Task Management System</p>
+ <div class="grid4">${st.map(s=>`<div class="glass stat"><div class="ic">${s[2]}</div><strong>${s[1]}</strong><span>${s[0]}</span></div>`).join("")}</div>
+ <div class="two"><div class="glass card"><h2>Active tasks by deadline</h2>${rec.map(t=>`<div class="li" data-t="${t.id}"><div>${esc(t.title)}<small>${t.id} · Due ${fd(t.due)}</small></div><span class="chips"><span class="tag ${t.pr}">${t.pr}</span><span class="tag ${cls(t.st)}">${t.st}</span></span></div>`).join("")||'<div class="empty">No active tasks. Great work!</div>'}</div>
+ <div class="glass card"><h2>Overall progress</h2><div class="bar"><div style="width:${pct}%"></div></div><span class="sub">${c} of ${n} tasks completed (${pct}%)</span><h2 style="margin-top:20px">Latest update</h2><p class="sub" style="margin:0">${esc(S.notifs[0].m)}</p></div></div>`},
+tasks(){return `<h1>My Tasks</h1><p class="sub">Tasks assigned by your Team Lead.</p>
+ <div class="tools"><input id="q" placeholder="Search by ID, title or description" value="${esc(filt.q)}" aria-label="Search tasks"><select id="fs" aria-label="Filter by status">${["","Pending","In Progress","Completed"].map(o=>`<option value="${o}" ${filt.st===o?"selected":""}>${o||"All statuses"}</option>`).join("")}</select><select id="fp2" aria-label="Filter by priority">${["","High","Medium","Low"].map(o=>`<option value="${o}" ${filt.pr===o?"selected":""}>${o||"All priorities"}</option>`).join("")}</select></div><div class="tasks" id="tl"></div>`},
+history(){const f={Completed:t=>t.st==="Completed",Submitted:t=>t.sub,Pending:t=>t.st==="Pending"};
+ const L=S.tasks.filter(f[hTab]);
+ return `<h1>Task History</h1><p class="sub">Your completed, submitted and pending work with Team Lead feedback.</p><div class="tabs">${Object.keys(f).map(k=>`<button class="btn ${hTab===k?"on":""}" data-h="${k}">${k} (${S.tasks.filter(f[k]).length})</button>`).join("")}</div>
+ ${L.map(t=>`<div class="glass card" style="margin-bottom:14px"><div class="meta"><span>${t.id} · Due ${fd(t.due)}</span><span class="tag ${cls(t.st)}">${t.st}</span></div><h3 style="margin:8px 0">${esc(t.title)}</h3>${t.notes?`<p class="sub" style="margin-bottom:8px">Your notes: ${esc(t.notes)}</p>`:""}<div class="instr">${t.fb?"Team Lead feedback: "+esc(t.fb):"No feedback yet."}</div><p style="margin:12px 0 0"><a class="btn" href="#task-${t.id}">Open task</a></p></div>`).join("")||'<div class="empty glass">Nothing here yet.</div>'}`},
+task(id){const t=S.tasks.find(x=>x.id===id);if(!t)return `<div class="empty glass">Task not found. <a class="teal" href="#tasks">Back to tasks</a></div>`;
+ return `<p><a class="teal" href="#tasks">← Back to my tasks</a></p><div class="glass card"><div class="meta"><span>${t.id} · Assigned by ${esc(t.by)} on ${fd(t.assigned)}</span><span class="chips"><span class="tag ${t.pr}">${t.pr}</span><span class="tag ${cls(t.st)}" id="cs">${t.st}</span></span></div>
+ <h1 style="margin-top:12px">${esc(t.title)}</h1><p>${esc(t.desc)}</p>
+ <div class="kv"><div><small>Deadline</small>${fd(t.due)}</div><div><small>Priority</small>${t.pr}</div><div><small>Current status</small>${t.st}</div><div><small>Submission</small>${t.sub?"Submitted":"Not submitted"}</div></div>
+ <h2>Instructions from Team Lead</h2><div class="instr">${esc(t.ins)}</div>
+ ${t.fb?`<h2 style="margin-top:20px">Team Lead feedback</h2><div class="instr">${esc(t.fb)}</div>`:""}
+ <h2 style="margin-top:24px">Update status</h2><div class="tabs">${["Pending","In Progress","Completed"].map(s=>`<button class="btn ${t.st===s?"on":""}" data-s="${s}">${s}</button>`).join("")}</div>
+ <h2 style="margin-top:24px">${t.sub?"Your submission":"Submit your work"}</h2><label for="cn" style="margin-top:0">Completion notes</label><textarea id="cn" rows="4" ${t.sub?"disabled":""} placeholder="Describe what you completed, links and anything the Team Lead should check.">${esc(t.notes||"")}</textarea><div class="err" id="cne"></div>
+ <button class="btn pri" id="sb" ${t.sub?"disabled style='opacity:.5'":""}>${t.sub?"Submitted":"Submit task"}</button></div>`},
+profile(){const p=S.profile;
+ return `<h1>My Profile</h1><p class="sub">Your intern details at INDRAPROJECTS.</p><div class="glass card"><div class="prof"><div class="av" style="${p.photo?`background-image:url(${p.photo})`:""}">${p.photo?"":p.name.split(" ").map(w=>w[0]).join("")}</div><div><h1 style="margin:0">${esc(p.name)}</h1><span class="gold">${p.role}</span><p style="margin:10px 0 0"><button class="btn pri" id="ep">Edit profile</button></p></div></div>
+ <div class="kv">${[["Intern ID",p.id],["Email address",p.email],["Phone",p.phone],["Department",p.dept],["Designation",p.role],["Joining date",fd(p.joined)]].map(k=>`<div><small>${k[0]}</small>${esc(k[1])}</div>`).join("")}</div>
+ <form id="pf" class="hide" novalidate><h2>Edit profile</h2><label for="pn">Full name</label><input id="pn" value="${esc(p.name)}"><div class="err" id="pne"></div><label for="pp">Phone</label><input id="pp" value="${esc(p.phone)}"><div class="err" id="ppe"></div><label for="ph">Profile photo</label><input id="ph" type="file" accept="image/*"><p style="margin-top:16px"><button class="btn pri">Save changes</button> <button type="button" class="btn" id="pc">Cancel</button></p></form></div>`},
+notifications(){return `<h1>Notifications</h1><p class="sub">Task assignments, reminders, updates and feedback.</p><p><button class="btn" id="mr">Mark all as read</button></p>${S.notifs.map((n,i)=>`<div class="notif glass ${n.un?"un":""}" data-n="${i}"><span class="ic">${ICON[n.t]}</span><div>${esc(n.m)}<br><small>${n.d}</small></div></div>`).join("")}`}
+};
+function drawTasks(){const q=filt.q.toLowerCase();
+ const L=S.tasks.filter(t=>(!filt.st||t.st===filt.st)&&(!filt.pr||t.pr===filt.pr)&&(t.id+t.title+t.desc).toLowerCase().includes(q));
+ $("#tl").innerHTML=L.map(taskCard).join("")||'<div class="empty glass" style="grid-column:1/-1">No tasks match your search. Clear the filters to see all tasks.</div>';bind()}
+
+function route(){
+ const h=(location.hash||"#dashboard").slice(1),m=$("#main");if($("#app").classList.contains("hide"))return;
+ let cur=h,html;
+ if(h.startsWith("task-")){html=V.task(h.slice(5));cur="tasks"}else html=(V[h]||V.dashboard)(),cur=V[h]?h:"dashboard";
+ chrome(cur);m.innerHTML=html;window.scrollTo(0,0);bind();
+ if(h==="tasks"){drawTasks();$("#q").oninput=e=>{filt.q=e.target.value;drawTasks()};$("#fs").onchange=e=>{filt.st=e.target.value;drawTasks()};$("#fp2").onchange=e=>{filt.pr=e.target.value;drawTasks()}}
+ if(h==="history")document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hTab=b.dataset.h;route()});
+ if(h.startsWith("task-")){const t=S.tasks.find(x=>x.id===h.slice(5));if(t){
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{if(t.st===b.dataset.s)return;t.st=b.dataset.s;addN("up","Status updated: "+t.title+" is now "+t.st);toast("Status changed to "+t.st);const y=scrollY;route();scrollTo(0,y)});
+  const sb=$("#sb");if(sb&&!t.sub)sb.onclick=()=>{const v=$("#cn").value.trim();
+   if(v.length<10){$("#cne").textContent="Write at least 10 characters about what you completed.";return}
+   t.notes=v;t.sub=true;t.st="Completed";addN("sub","Submission confirmed: "+t.title);toast("Task submitted successfully");route()}}}
+ if(h==="profile"){$("#ep").onclick=()=>$("#pf").classList.toggle("hide");$("#pc").onclick=()=>$("#pf").classList.add("hide");
+  let photo=S.profile.photo;$("#ph").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>photo=r.result;r.readAsDataURL(f)};
+  $("#pf").onsubmit=e=>{e.preventDefault();const n=$("#pn").value.trim(),p=$("#pp").value.trim();let ok=1;
+   $("#pne").textContent=n.length<3?(ok=0,"Enter your full name (3+ characters)."):"";
+   $("#ppe").textContent=!/^[+\d][\d\s-]{7,16}$/.test(p)?(ok=0,"Enter a valid phone number."):"";
+   if(!ok)return;Object.assign(S.profile,{name:n,phone:p,photo});toast("Profile updated");route()}}
+ if(h==="notifications"){$("#mr").onclick=()=>{S.notifs.forEach(n=>n.un=0);route()};document.querySelectorAll("[data-n]").forEach(e=>e.onclick=()=>{S.notifs[e.dataset.n].un=0;route()})}
+}
+addEventListener("hashchange",route);
+</script>
+</body>
+</html>
